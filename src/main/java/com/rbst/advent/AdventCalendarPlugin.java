@@ -65,7 +65,7 @@ public final class AdventCalendarPlugin extends JavaPlugin implements Listener {
                 String message = getConfig().getString("messages.hourly", "&eUse /advent")
                         .replace("%day%", String.valueOf(current.number()))
                         .replace("%date%", date)
-                        .replace("%reward%", rewardLore(current));
+                        .replace("%reward%", String.join(", ", rewardLore(current)));
                 Bukkit.broadcastMessage(color(message));
             }
         }, interval * 20L, interval * 20L);
