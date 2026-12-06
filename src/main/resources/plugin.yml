@@ -1,0 +1,15 @@
+name: RBSTAdventCalendar
+version: 1.0.0
+main: com.rbst.advent.AdventCalendarPlugin
+api-version: '26.3'
+author: RBST
+description: Configurable Christmas advent calendar with SQLite persistence.
+commands:
+  advent:
+    description: Opens the Christmas advent calendar.
+    usage: /advent [reload|info|reset]
+    aliases: [adventcalendar]
+permissions:
+  rbstadvent.admin:
+    description: Allows management of the advent calendar.
+    default: op

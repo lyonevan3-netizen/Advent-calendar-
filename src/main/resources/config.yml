@@ -1,0 +1,36 @@
+settings:
+  timezone: Europe/London
+  start-date: '2026-12-06'
+  end-date: '2026-12-24'
+  hourly-announcements: true
+  announcement-interval-seconds: 3600
+  inventory-title: '&8❄ &6&lRBST CHRISTMAS ADVENT &8❄'
+
+messages:
+  prefix: '&6&lADVENT &8» &r'
+  hourly: '&6&l❄ RBST CHRISTMAS ADVENT ❄ &fDay &e%day% &7(&f%date%&7) &fis available! Run &e/advent &fto claim today''s reward. Unclaimed days expire!'
+  claimed-broadcast: '&6&l❄ CHRISTMAS REWARD ❄ &e%player% &fhas claimed their December %date% Advent reward! Run &e/advent &fto claim yours!'
+  already-claimed: '&cYou have already claimed today''s reward.'
+  expired: '&cToday''s reward is unavailable. Missed days cannot be claimed later.'
+  not-open: '&cThe Advent Calendar is not active today.'
+  claimed: '&aYou claimed today''s Advent reward!'
+  busy: '&eYour claim is being processed. Please wait.'
+  error: '&cSomething went wrong while processing your reward. Please contact staff.'
+  no-permission: '&cYou do not have permission.'
+  player-only: '&cThis command can only be used in-game.'
+  reloaded: '&aConfiguration reloaded.'
+  player-not-found: '&cPlayer not found or never joined.'
+  reset: '&aAdvent claims reset for &e%player%&a.'
+  info: '&e%player% &7has claimed &f%count%&7 Advent rewards.'
+
+gui:
+  size: 54
+  filler: BLACK_STAINED_GLASS_PANE
+  available: LIME_GLAZED_TERRACOTTA
+  claimed: EMERALD_BLOCK
+  expired: RED_STAINED_GLASS_PANE
+  upcoming: GRAY_STAINED_GLASS_PANE
+  available-slot: 49
+  day-slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32]
+  info-slot: 4
+  info-material: NETHER_STAR
