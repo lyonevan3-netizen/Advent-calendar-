@@ -163,21 +163,31 @@ public final class AdventCalendarPlugin extends JavaPlugin implements Listener {
         Material found = Material.matchMaterial(getConfig().getString(path, fallback.name()));
         return found == null ? fallback : found;
     }
-    private String rewardLore(Day day) {
+    private List<String> rewardLore(Day day) {
         List<String> lines = new ArrayList<>();
         for (String command : day.commands()) {
-            String c = command.replace("%player%", "<player>");
-            if (c.startsWith("eco give ")) {
-                String[] p = c.split(" "); if (p.length >= 3) lines.add("&a$" + String.format(Locale.US, "%,d", Long.parseLong(p[2])));
-            } else if (c.startsWith("score add ")) {
-                String[] p = c.split(" "); if (p.length >= 5) lines.add("&e" + p[4] + " Embers");
-            } else if (c.startsWith("crate givekey ")) {
-                String[] p = c.split(" "); if (p.length >= 5) lines.add("&b" + p[3] + " Key x" + p[4]);
-            } else if (c.startsWith("kitgive ")) {
-                String[] p = c.split(" "); if (p.length >= 4) lines.add("&d" + p[2] + " Kit");
+            // Read the reward amount from the final command argument. The player
+            // placeholder is deliberately never parsed as a number.
+            String[] parts = command.trim().split("\\s+");
+            if (parts.length < 2) continue;
+            try {
+                if (command.startsWith("eco give ") && parts.length >= 4) {
+                    long amount = Long.parseLong(parts[parts.length - 1]);
+                    lines.add("&a$" + String.format(Locale.US, "%,d", amount));
+                } else if (command.startsWith("score add ") && parts.length >= 5) {
+                    long amount = Long.parseLong(parts[parts.length - 1]);
+                    lines.add("&e" + String.format(Locale.US, "%,d", amount) + " Embers");
+                } else if (command.startsWith("crate givekey ") && parts.length >= 5) {
+                    long amount = Long.parseLong(parts[parts.length - 1]);
+                    lines.add("&b" + amount + "x " + parts[3] + " Key" + (amount == 1 ? "" : "s"));
+                } else if (command.startsWith("kitgive ") && parts.length >= 4) {
+                    lines.add("&d" + parts[2] + " Kit");
+                }
+            } catch (NumberFormatException ex) {
+                getLogger().warning("Could not create Advent reward lore for day " + day.number() + ": " + command);
             }
         }
-        return String.join(" &7+ ", lines);
+        return lines;
     }
 
     private void openCalendar(Player player) {
@@ -215,7 +225,7 @@ public final class AdventCalendarPlugin extends JavaPlugin implements Listener {
             String status = claimed ? "&aCLAIMED" : available ? "&aAVAILABLE NOW" : expired ? "&cEXPIRED" : "&7LOCKED";
             List<String> lore = new ArrayList<>();
             lore.add("&7Date: &f" + day.date().format(DATE_FORMAT)); lore.add(""); lore.add("&6Rewards:");
-            for (String line : rewardLore(day).split(" &7\\+ ")) lore.add("&f• " + line);
+            for (String line : rewardLore(day)) lore.add("&f• " + line);
             lore.add(""); lore.add("&7Status: " + status);
             if (available && !claimed) lore.add("&eClick to claim your reward!");
             else if (expired && !claimed) lore.add("&cThis day can no longer be claimed.");
